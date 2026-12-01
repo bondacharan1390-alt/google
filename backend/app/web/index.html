@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c19">
+  <meta name="description" content="CHARAN AI local retail assistant. Find products and review orders or reservations.">
+  <title>CHARAN AI — Retail Studio</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#assistant" aria-label="CHARAN AI home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>CHARAN<span class="brand-ai"> AI</span><small>RETAIL STUDIO</small></span>
+      </a>
+      <nav class="navigation" aria-label="Workspace">
+        <a href="#assistant" aria-current="page"><span aria-hidden="true">◉</span> Assistant</a>
+        <a href="#catalog"><span aria-hidden="true">⊞</span> Catalog</a>
+        <a href="#orders"><span aria-hidden="true">▤</span> Orders</a>
+        <a href="#support"><span aria-hidden="true">◌</span> Support</a>
+      </nav>
+      <div class="sidebar-foot">
+        <p><span class="dot"></span> Local workspace</p>
+        <small>Demo catalog and transactions</small>
+      </div>
+    </aside>
+
+    <main id="main">
+      <header class="topbar">
+        <span id="page-name">Assistant</span>
+        <div class="top-actions">
+          <span id="connection" class="connection" role="status"><span class="dot"></span><span>Connecting</span></span>
+          <button id="cart-open" class="button cart-button" type="button">Cart <span id="cart-count">0</span></button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section id="assistant" class="view" aria-label="Assistant">
+          <div class="hero">
+            <div class="hero-content">
+              <p class="eyebrow"><span class="dot"></span> VOICE SHOPPING</p>
+              <h1>Find it.<br><em>Just say it.</em></h1>
+              <p>Find products, check stock, and review your cart in English, Telugu, or a mix of both.</p>
+              <button id="mic" class="button mic-button" type="button"><span class="mic-icon" aria-hidden="true"></span><span id="mic-label">Start listening</span></button>
+            </div>
+            <div class="signal-art" aria-hidden="true">
+              <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+              <div class="signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="ask">
+            <form id="ask-form" class="ask-form">
+              <label for="ask-input" class="visually-hidden">Ask CHARAN</label>
+              <input id="ask-input" name="question" maxlength="100" placeholder="Ask about a product or its availability…" required>
+              <label for="language" class="visually-hidden">Assistant language</label>
+              <select id="language" aria-label="Assistant language">
+                <option value="en">English</option>
+                <option value="te">తెలుగు</option>
+                <option value="te-en">Telugu + English</option>
+              </select>
+              <button class="button primary" type="submit">Ask</button>
+            </form>
+            <p id="voice-status" class="hint" role="status">Browser voice availability varies. You can always type your request.</p>
+            <div id="transcript" class="transcript" aria-label="Conversation" aria-live="polite" hidden></div>
+          </div>
+        </section>
+
+        <section id="catalog" class="view catalog" aria-labelledby="catalog-heading">
+          <div class="section-heading">
+            <div><h2 id="catalog-heading">Explore the catalog</h2><p>Browse the demo store and check available stock.</p></div>
+            <form id="search-form" class="search-form">
+              <label class="visually-hidden" for="search-input">Search products</label>
+              <input id="search-input" name="search" maxlength="100" type="search" placeholder="Search products">
+              <button class="button outline" type="submit">Search</button>
+            </form>
+          </div>
+          <div class="filters" aria-label="Catalog filters">
+            <label class="visually-hidden" for="brand-filter">Brand</label>
+            <select id="brand-filter"><option value="">All brands</option></select>
+            <label class="visually-hidden" for="price-filter">Price</label>
+            <select id="price-filter"><option value="">Any price</option><option value="70000">Up to ₹70,000</option><option value="85000">Up to ₹85,000</option></select>
+            <button id="clear-filters" class="button quiet" type="button">Clear filters</button>
+          </div>
+          <p id="catalog-status" class="hint" role="status"></p>
+          <div id="product-grid" class="product-grid" aria-busy="true"></div>
+        </section>
+
+        <section id="orders" class="view" hidden>
+          <h1 class="page-title">Orders &amp; reservations</h1>
+          <p class="page-intro">Review confirmations from this browser tab or look up a demo order by its reference.</p>
+          <form id="order-form" class="lookup surface">
+            <label for="order-id">Order reference</label>
+            <div class="inline-form"><input id="order-id" required maxlength="80" placeholder="ord-…"><button class="button primary">Look up order</button></div>
+            <p id="order-status" class="hint" role="status"></p>
+          </form>
+          <div id="order-list" class="records"></div>
+        </section>
+
+        <section id="support" class="view" hidden>
+          <h1 class="page-title">Support</h1>
+          <p class="page-intro">Get store information or prepare a summary for an employee.</p>
+          <div class="support-grid">
+            <article class="surface"><h2>Store information</h2><p id="store-info" role="status">Loading store information…</p></article>
+            <article class="surface">
+              <h2>Employee handoff</h2>
+              <p>The local demo has no connected employee queue. You can copy a summary to share separately.</p>
+              <label for="support-details">What do you need help with?</label>
+              <textarea id="support-details" rows="4" maxlength="500" placeholder="Describe the issue and include a demo reference if relevant."></textarea>
+              <button id="copy-support" class="button primary" type="button">Copy summary</button>
+              <p id="support-status" class="hint" role="status"></p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><h2 id="dialog-title"></h2><button id="dialog-close" class="button outline" type="button" aria-label="Close dialog">×</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <p id="announcement" class="toast" role="status" hidden></p>
+</body>
+</html>
